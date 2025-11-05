@@ -1,0 +1,18 @@
+flask
+torch
+transformers
+tensorflow
+scikit-learn
+xgboost
+joblib
+numpy
+pandas
+gunicorn
+Node.js >= 18
+Next.js >= 14
+React >= 18
+framer-motion
+lucide-react
+shadcn/ui
+tailwindcss
+typescript

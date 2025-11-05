@@ -1,0 +1,46 @@
+# Fake Review Detection Project - File Download Instructions
+
+Due to large file size (models + frontend build), the complete Frontend and Backend folders are not stored directly in this GitHub repository.
+
+Please download the folders from Google Drive using the links below:
+
+------------------------------------------------------------
+🔹 FRONTEND (Next.js UI)
+Download Link: https://drive.google.com/drive/folders/1ptwLtuuB7LWxA9Ldiltuj3Ejc0jxC3KD?usp=drive_link
+
+After Downloading:
+1. Open Terminal inside the folder
+2. Run the following:
+
+   npm install
+   npm run dev
+
+The frontend will start on: http://localhost:3000/
+------------------------------------------------------------
+
+🔹 BACKEND (Flask API + ML Models)
+Download Link: https://drive.google.com/drive/folders/1qYDp-UVvJWar98O-4sVpNL_YgMdfVF2v?usp=drive_link
+
+After Downloading:
+1. Create a Python environment and install dependencies:
+
+   pip install -r requirements.txt
+
+2. Run the backend:
+
+   python app.py
+
+The backend will start on: http://127.0.0.1:5000/
+------------------------------------------------------------
+
+📌 Important:
+- Keep frontend and backend running at the same time.
+- Ensure backend URL is set in `app/api/predict/route.ts` inside frontend:
+
+  const backendUrl = "http://127.0.0.1:5000"
+
+------------------------------------------------------------
+
+If you face any issue while running the project, contact:
+👩‍💻 Shrutika Bhoyar
+📧 Email: shrutikabhoyar16@gmail.com

@@ -1,0 +1,124 @@
+=====================================================
+FAKE REVIEW DETECTION - RUN INSTRUCTIONS
+=====================================================
+
+📦 PROJECT STRUCTURE:
+---------------------
+project/
+│
+├── dataset/                             # Optional - training/testing datasets
+│   ├── train_pp.csv
+│   └── test_pp.csv
+│
+├── fake-review-backend/                 # 🔹 Flask backend (AI + ML models)
+│   ├── app.py                           # Main Flask app (serves API)
+│   ├── models/
+│   │   ├── tinybert/
+│   │   │   ├── config.json
+│   │   │   ├── pytorch_model.bin
+│   │   │   └── tokenizer.json
+│   │   ├── gru/
+│   │   │   ├── gru_review_model.h5
+│   │   │   └── tokenizer.json
+│   │   ├── lstm/
+│   │   │   ├── model.h5
+│   │   │   └── tokenizer.pkl
+│   │   ├── metadata/
+│   │   │   ├── xgb_model.json
+│   │   │   └── logreg_model.pkl
+│   │   └── final_meta_model.pkl
+│   ├── static/                          # (optional: for serving logs or files)
+│   ├── templates/                       # (optional: HTML templates if needed)
+│   ├── requirements.txt                 # Backend dependencies
+│   └── README.md
+│
+├── fake-rd-main/                        # 🔹 Next.js 14 frontend
+│   ├── app/
+│   │   ├── detect/page.tsx              # Fake review detection page (UI)
+│   │   ├── api/
+│   │   │   ├── predict/route.tsx        # API route → /predict
+│   │   │   └── bulk-predict/route.tsx   # API route → /bulk-predict
+│   ├── components/
+│   ├── contexts/
+│   ├── lib/
+│   │   └── api.ts                       # API helper (calls backend)
+│   ├── public/
+│   ├── package.json
+│   ├── tsconfig.json
+│   ├── next.config.mjs
+│   ├── .env.local                       # e.g. BACKEND_URL=http://127.0.0.1:5000
+│   └── README.md
+│
+├── model implementation/                # 🔹 Jupyter notebooks / experiments
+│   ├── Metadata.ipynb
+│   ├── GRUModel.ipynb
+│   ├── LstmModel.ipynb
+|   ├── project_tinybert.ipynb
+|   ├── preprocessing.ipynb
+|   ├── stacking.ipynb
+|
+|
+│
+├── requirements.txt                     # ✅ Global requirements (combined)
+├── RUN_INSTRUCTIONS.txt                 # ✅ How to set up + run both parts
+└── README.md                            # ✅ GitHub overview
+
+
+=====================================================
+1️⃣ SETUP BACKEND (FLASK API)
+=====================================================
+
+1. Open a terminal and navigate to:
+   cd C:\ycce\project\fake-rd-main\fake-review-backend
+
+2. Create a virtual environment:
+   python -m venv venv
+   venv\Scripts\activate
+
+3. Install dependencies:
+   pip install -r requirements.txt
+
+4. Run the Flask app:
+   python app.py
+
+5. The backend runs on:
+   http://127.0.0.1:5000
+
+✅ Endpoints:
+   - POST /predict → Analyze a single review
+   - POST /bulk-predict → Analyze reviews from CSV
+
+
+=====================================================
+2️⃣ SETUP FRONTEND (NEXT.JS)
+=====================================================
+
+1. Open another terminal and navigate to:
+   cd C:\ycce\project\fake-rd-main\app
+
+2. Install dependencies:
+   npm install
+
+3. Create a `.env.local` file and add:
+   BACKEND_URL=http://127.0.0.1:5000
+
+4. Run the Next.js app:
+   npm run dev
+
+5. The frontend runs on:
+   http://localhost:3000
+
+
+=====================================================
+3️⃣ TESTING
+=====================================================
+
+- Open your browser and go to:
+  http://localhost:3000/detect
+
+- Enter any review text and click **Detect Review**.
+- Or upload a CSV for **Bulk Detection**.
+
+=====================================================
+✅ DONE! ENJOY YOUR AI-POWERED REVIEW DETECTION TOOL
+===============================================================
